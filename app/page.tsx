@@ -31,26 +31,23 @@ export default function HomePage() {
   return (
     <div className="w-full">
       {/* 01 — MONUMENTAL EXPRESSION (Caliza) */}
-      <section className="w-full bg-[var(--surface-bg)] pt-4 pb-12 md:pt-6 md:pb-16">
-        <div className="editorial-frame flex flex-col gap-8 md:gap-10">
-          {/* Viewport-scale curated artwork — zero borders or container cards */}
+      <section className="w-full bg-[var(--surface-bg)] pt-2 pb-10 sm:pt-3 sm:pb-12 md:pt-6 md:pb-16">
+        <div className="editorial-frame flex flex-col gap-2 sm:gap-5 md:gap-10">
+          {/* Viewport-scale curated artwork — exact Caliza plate, no letterbox bars */}
           <HeroArtworkStage />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:items-end pt-4 border-t border-[var(--surface-border-subtle)]">
-            <div className="md:col-span-7 space-y-2.5">
-              <h1 className="text-[clamp(2.5rem,5.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[var(--ink-primary)] editorial-balance">
-                Inteligencia en común.
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-5 md:items-end md:gap-x-8 md:gap-y-6 md:pt-4 pt-2 sm:pt-3 border-t border-[var(--surface-border-subtle)] lg:gap-x-12">
+            <div className="space-y-1.5 md:space-y-2.5">
+              <h1 className="text-[clamp(2.5rem,5.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[var(--ink-primary)] md:whitespace-nowrap">
+                <span className="block sm:inline">Inteligencia</span>{" "}
+                <span className="block sm:inline">en común.</span>
               </h1>
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-base md:text-lg text-[var(--ink-secondary)]">
-                <p>Inteligencia artificial en español.</p>
-                <span aria-hidden="true" className="text-[var(--ink-muted)]">·</span>
-                <p className="text-sm md:text-base text-[var(--ink-muted)]">
-                  Un proyecto colectivo en construcción.
-                </p>
-              </div>
+              <p className="text-base md:text-lg text-[var(--ink-secondary)]">
+                Inteligencia artificial en español.
+              </p>
             </div>
 
-            <div className="md:col-span-5 flex flex-wrap items-center md:justify-end gap-7">
+            <div className="flex flex-wrap items-center gap-5 md:justify-end lg:gap-7">
               <a
                 href="#origen"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors py-2"
@@ -131,28 +128,28 @@ export default function HomePage() {
           {hasRealInventory ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-6 border-t border-[#F5F1E8]/14 text-sm">
               <div>
-                <p className="text-xs text-[#B8B5AC]">Participantes</p>
+                <p className="text-sm text-[#B8B5AC]">Participantes</p>
                 <p className="mt-1 font-mono text-2xl tabular-nums">{summary.participantsCount}</p>
               </div>
               <div>
-                <p className="text-xs text-[#B8B5AC]">Sistemas</p>
+                <p className="text-sm text-[#B8B5AC]">Sistemas</p>
                 <p className="mt-1 font-mono text-2xl tabular-nums">{summary.systemsCount}</p>
               </div>
               <div>
-                <p className="text-xs text-[#B8B5AC]">VRAM dedicada</p>
+                <p className="text-sm text-[#B8B5AC]">VRAM dedicada</p>
                 <p className="mt-1 font-mono text-2xl tabular-nums">
                   {summary.totalDedicatedMemoryGb > 0 ? `${summary.totalDedicatedMemoryGb} GB` : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#B8B5AC]">Memoria unificada</p>
+                <p className="text-sm text-[#B8B5AC]">Memoria unificada</p>
                 <p className="mt-1 font-mono text-2xl tabular-nums">
                   {summary.totalUnifiedMemoryGb > 0 ? `${summary.totalUnifiedMemoryGb} GB` : '—'}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-[#F5F1E8]/14 text-xs text-[#B8B5AC]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-[#F5F1E8]/14 text-sm text-[#B8B5AC]">
               <p>GPU dedicadas · Cuadrado perforado</p>
               <p>Estaciones integradas · Rombo anidado</p>
               <p>Apple Silicon · Geometría circular</p>
@@ -201,14 +198,14 @@ export default function HomePage() {
                   href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-[#F5F1E8] underline underline-offset-4 decoration-[#F5F1E8]/50 hover:decoration-[#F5F1E8] transition-colors"
+                  className="text-sm font-medium text-[#F5F1E8] underline underline-offset-4 decoration-[#F5F1E8]/50 hover:decoration-[#F5F1E8] transition-colors py-3 focus-visible:outline-[var(--ink-primary)]"
                 >
                   Discord
                 </a>
               )}
               <Link
                 href="/participar"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-[2px] bg-[#F5F1E8] text-[#181818] hover:bg-[#EBE6DA] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-[2px] bg-[#F5F1E8] text-[#181818] hover:bg-[#EBE6DA] transition-colors whitespace-nowrap min-h-[44px]"
               >
                 <span>Construye con nosotros</span>
                 <ArrowRight size={15} strokeWidth={1.5} />
@@ -238,7 +235,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/proyecto"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B8B5AC] hover:text-[#F5F1E8] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#B8B5AC] hover:text-[#F5F1E8] transition-colors py-3"
             >
               <span>Conocer el proyecto</span>
               <ArrowRight size={15} strokeWidth={1.5} />

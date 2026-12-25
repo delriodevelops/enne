@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* @tokens:start - generated from src/brand/tokens/tokens.json by scripts/generate-tokens.mjs */
+/* Provisional semantic tokens pending owner approval: --focus-ring, --disabled-opacity, --selection-bg, --selection-fg, --status-error, --status-warning, --status-success */
 @theme {
   --color-luz: #FCFAF6;
   --color-caliza: #F5F1E8;
@@ -42,6 +44,13 @@
   --inverse-border: rgba(245, 241, 232, 0.18);
   --inverse-ink: #F5F1E8;
   --inverse-muted: #B8B5AC;
+  --focus-ring: #BF282D;
+  --disabled-opacity: 0.5;
+  --selection-bg: #D4A43A;
+  --selection-fg: #181818;
+  --status-error: #A52024;
+  --status-warning: #7A5A12;
+  --status-success: #595852;
 }
 
 .dark {
@@ -65,7 +74,15 @@
   --inverse-border: rgba(245, 241, 232, 0.16);
   --inverse-ink: #F5F1E8;
   --inverse-muted: #A9A69E;
+  --focus-ring: #BF282D;
+  --disabled-opacity: 0.5;
+  --selection-bg: #D4A43A;
+  --selection-fg: #181818;
+  --status-error: #EC6F73;
+  --status-warning: #E6BE63;
+  --status-success: #A9A69E;
 }
+/* @tokens:end */
 
 @layer base {
   html {

@@ -10,9 +10,13 @@ export interface EnneWordmarkProps {
   title?: string;
 }
 
-const E_PATH =
+export const ENNE_WORDMARK_E_PATH =
   'M80 40 V42 Q80 48 74 48 H18 C21 64 41 72 58 59 L70 71 C43 97 0 80 0 40 A40 40 0 0 1 80 40Z M18 32 H62 A23 23 0 0 0 18 32Z';
-const N_PATH = 'M0 80 V40 A40 40 0 0 1 80 40 V80 H60 V40 A20 20 0 0 0 20 40 V80Z';
+export const ENNE_WORDMARK_N_PATH =
+  'M0 80 V40 A40 40 0 0 1 80 40 V80 H60 V40 A20 20 0 0 0 20 40 V80Z';
+
+const E_PATH = ENNE_WORDMARK_E_PATH;
+const N_PATH = ENNE_WORDMARK_N_PATH;
 
 function resolveWordmarkColors(variant: WordmarkVariant) {
   switch (variant) {

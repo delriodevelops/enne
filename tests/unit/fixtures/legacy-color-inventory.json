@@ -1,0 +1,122 @@
+{
+  "generatedBy": "scripts/audit-colors.mjs",
+  "note": "Baseline of pre-existing hardcoded color literals outside the generated token block. Counts must only change through deliberate migration to canonical tokens or a reviewed inventory update; new unauthorized colors fail the check.",
+  "legacyExceptions": {
+    "rgba(24,24,24,0.12)": "Pre-existing translucent border/line alpha in motion/compute artwork; pending token migration.",
+    "rgba(245,241,232,0.15)": "Pre-existing translucent inverse border alpha in compute artwork; pending token migration."
+  },
+  "totals": {
+    "files": 19,
+    "occurrences": 173,
+    "uniqueColors": 15
+  },
+  "files": {
+    "app/comunidad/page.tsx": {
+      "#BF282D": 1,
+      "#F5F1E8": 6
+    },
+    "app/icon.svg": {
+      "#181818": 1,
+      "#BF282D": 1,
+      "#F5F1E8": 1
+    },
+    "app/page.tsx": {
+      "#181818": 5,
+      "#A52024": 1,
+      "#B8B5AC": 6,
+      "#BF282D": 2,
+      "#D8D4CB": 2,
+      "#EBE6DA": 1,
+      "#F5F1E8": 15,
+      "#FCFAF6": 1
+    },
+    "app/proyecto/page.tsx": {
+      "#F5F1E8": 1
+    },
+    "src/brand/cultural-archive/archive.ts": {
+      "#181818": 1
+    },
+    "src/brand/geometry/primitives.ts": {
+      "#BF282D": 1
+    },
+    "src/brand/geometry/registry.ts": {
+      "#181818": 1,
+      "#BF282D": 1,
+      "#F5F1E8": 1
+    },
+    "src/brand/icons/symbolic.tsx": {
+      "#181818": 1
+    },
+    "src/components/compute/ComputeVisualization.tsx": {
+      "#181818": 1,
+      "#B8B5AC": 2,
+      "#D4A43A": 1,
+      "#F5F1E8": 4,
+      "#FCFAF6": 1,
+      "rgba(24,24,24,0.12)": 1,
+      "rgba(245,241,232,0.15)": 1
+    },
+    "src/components/editorial/CommunityMural.tsx": {
+      "#181818": 6,
+      "#BF282D": 3,
+      "#F5F1E8": 12
+    },
+    "src/components/editorial/ExplorationIndex.tsx": {
+      "#A52024": 2,
+      "#EC6F73": 2,
+      "#F5F1E8": 1
+    },
+    "src/components/mineral/BrandPrimitives.tsx": {
+      "#181818": 1,
+      "#A52024": 1,
+      "#BF282D": 1,
+      "#EBE6DA": 1,
+      "#F5F1E8": 1,
+      "#FCFAF6": 1
+    },
+    "src/components/motion/OriginSequence.tsx": {
+      "#181818": 2,
+      "#595852": 1,
+      "#B8B5AC": 1,
+      "#BF282D": 1,
+      "#D4A43A": 1,
+      "#EBE6DA": 1,
+      "#F5F1E8": 1,
+      "rgba(24,24,24,0.12)": 1,
+      "rgba(245,241,232,0.16)": 1
+    },
+    "src/components/navigation/SiteFooter.tsx": {
+      "#181818": 1,
+      "#A9A69E": 3,
+      "#D8D4CB": 2,
+      "#F5F1E8": 11
+    },
+    "src/features/brand-book/BrandBookClient.tsx": {
+      "#181818": 6,
+      "#A52024": 1,
+      "#BF282D": 2,
+      "#EC6F73": 1,
+      "#F5F1E8": 11
+    },
+    "src/features/compute/ComputeDashboardClient.tsx": {
+      "#BF282D": 1
+    },
+    "src/features/compute/MyResourcesClient.tsx": {
+      "#A52024": 1,
+      "#EC6F73": 1
+    },
+    "src/features/compute/ParticiparClient.tsx": {
+      "#A52024": 1,
+      "#BF282D": 1,
+      "#EC6F73": 1
+    },
+    "src/features/forma-lab/FormaLabClient.tsx": {
+      "#181818": 8,
+      "#A52024": 1,
+      "#BF282D": 4,
+      "#EC6F73": 1,
+      "#F5F1E8": 11,
+      "#FCFAF6": 1
+    }
+  }
+}

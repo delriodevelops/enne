@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { RotateCcw } from 'lucide-react';
+import { ENNE_SYMBOL_ARCH_PATH } from '@/src/brand/assets/symbol';
 
 const PHASES = [
   { key: 'origin', time: '0.0 s', label: 'Origen', detail: 'Dos arcos n independientes.' },
@@ -52,7 +53,7 @@ export function OriginSequence({ variant = 'light' }: { variant?: 'light' | 'dar
         >
           {/* Left n arch moving to center */}
           <motion.path
-            d="M20 104 V66 A40 40 0 0 1 100 66 V104 H80 V66 A20 20 0 0 0 40 66 V104Z"
+            d={ENNE_SYMBOL_ARCH_PATH}
             fill={fg}
             initial={prefersReduced ? { x: 140, y: 66, opacity: 1 } : { x: 75, y: 66, opacity: 1 }}
             animate={{
@@ -65,7 +66,7 @@ export function OriginSequence({ variant = 'light' }: { variant?: 'light' | 'dar
 
           {/* Right n arch transforming conceptually into detached horizontal tilde */}
           <motion.path
-            d="M20 104 V66 A40 40 0 0 1 100 66 V104 H80 V66 A20 20 0 0 0 40 66 V104Z"
+            d={ENNE_SYMBOL_ARCH_PATH}
             fill={fg}
             initial={prefersReduced ? { x: 185, y: 66, opacity: 0 } : { x: 205, y: 66, opacity: 1 }}
             animate={{

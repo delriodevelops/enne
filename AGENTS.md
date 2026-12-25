@@ -23,6 +23,7 @@ Known facts:
 - The project aims to explore artificial intelligence in Spanish.
 - A visual identity and design direction have been established.
 - The feasibility of heterogeneous distributed computing is being explored.
+- The repository has a canonical token source (`src/brand/tokens/tokens.json`), a canonical geometry registry (`src/brand/geometry/registry.ts`), progressive documentation under `docs/`, and automated unit, token/color, geometry, build, visual and accessibility checks (`.github/workflows/quality-gate.yml`). These are implementation facts, not approval of the underlying work items still marked pending review.
 
 The following are not established:
 
@@ -59,10 +60,12 @@ Before implementing any change, inspect:
 6. Existing components and tests.
 7. Recorded architectural and product decisions.
 
-The following documentation structure is intended to become the canonical reference:
+The current canonical documentation structure is:
 
 ```text
 docs/
+  README.md
+  AGENTS.md
   brand/
     identity.md
     geometry.md
@@ -73,6 +76,7 @@ docs/
     mineral.md
     components.md
     accessibility.md
+    hardcoded-color-inventory.md
   architecture/
     overview.md
     hardware.md
@@ -80,11 +84,22 @@ docs/
     forma-engines.md
   product/
     current-state.md
-    requirements.md
+  quality/
+    quality-gate.md
+    visual-regression.md
   decisions/
+    0001-phase-0-foundation.md
+    0002-foundation-quality-gate.md
 ```
 
-Some of these files may not exist yet.
+Canonical implementation sources and commands:
+
+- Design tokens: `src/brand/tokens/tokens.json`; TypeScript exports in `src/brand/tokens/`; generated CSS block in `app/globals.css` via `scripts/generate-tokens.mjs`; verify with `npm run tokens:check`.
+- Hardcoded color audit: `scripts/audit-colors.mjs`, `tests/unit/fixtures/legacy-color-inventory.json`, `docs/design-system/hardcoded-color-inventory.md`; verify with `npm run colors:check`.
+- Canonical geometry registry: `src/brand/geometry/registry.ts`; verify with `npm run test:geometry`.
+- Validation commands and CI: `docs/quality/quality-gate.md` and `.github/workflows/quality-gate.yml` (`npm run lint`, `npm run typecheck`, `npm run tokens:check`, `npm run colors:check`, `npm run test:geometry`, `npm test`, `npm run build`, visual and accessibility suites).
+- Visual baseline environment and snapshot approval workflow: `docs/quality/visual-regression.md` (`tests/visual/snapshots/` versioned; `tests/visual/artifacts/` ignored; explicit approval required to update).
+- A `product/requirements.md` document does not exist yet; do not invent requirements to fill that gap. Other future documents may also be absent; inspect before referencing.
 
 MUST NOT assume missing documentation exists.
 
@@ -1477,28 +1492,38 @@ Recommended coverage:
 
 Use automated checks alongside manual keyboard and usability reviews.
 
-Potential tooling includes Vitest, Playwright, axe-core, Storybook and GitHub Actions.
+Implemented tooling (verify current versions and commands in `docs/quality/quality-gate.md`):
 
-Inspect existing tooling before introducing replacements.
+- Vitest 3.2.4 unit tests (`npm test`, `npm run test:geometry`).
+- Playwright 1.56.1 visual regression (`npm run test:visual`, Docker wrapper `npm run test:visual:docker`) with versioned baselines under `tests/visual/snapshots/` and a pinned container image shared with CI.
+- `@axe-core/playwright` 4.14.1 accessibility baseline (`npm run test:a11y`, `npm run test:a11y:docker`) with reviewed pre-existing violations documented in `docs/design-system/accessibility.md`.
+- GitHub Actions workflow `.github/workflows/quality-gate.yml` for pull requests and `main`; no automatic deployments.
 
-Do not assume these tools are already installed.
+Inspect existing tooling before introducing replacements. Storybook or an equivalent component catalog is not installed; do not assume it exists.
+
+### Baseline protection
+
+- Do not automatically regenerate approved visual snapshots to make failures pass.
+- Playwright runs with `updateSnapshots: 'none'` unless `APPROVE_SNAPSHOT_UPDATE=1` is explicitly set; CI never updates baselines.
+- Follow the approval workflow in `docs/quality/visual-regression.md` and commit reviewed snapshots with the corresponding change.
+- Keep temporary diffs, failure captures and reports under ignored paths; approved baselines are versioned.
+
+Not all recommended coverage categories above are fully implemented yet; do not claim coverage that the suites and `docs/product/current-state.md` do not support.
 
 ## 25. Design system enforcement
 
-Design tokens and canonical assets must eventually be enforced through automated checks.
+Design tokens and canonical assets must be enforced through automated checks as capabilities exist.
 
-Recommended enforcement:
+Implemented enforcement (see `docs/quality/quality-gate.md`):
 
-- Prevent unauthorized hardcoded brand colors.
-- Prevent duplicated token definitions.
-- Detect unintended canonical SVG changes.
-- Validate geometry bounds.
-- Validate deterministic generation.
-- Validate diversity constraints.
-- Detect visual regressions.
-- Detect accessibility regressions.
+- Prevent unauthorized hardcoded brand colors/new literals (`npm run colors:check`).
+- Prevent generated CSS token drift and duplicated token definitions (`npm run tokens:check`, `tests/unit/tokens.test.ts`).
+- Protect canonical SVG/geometry paths and registry integrity (`npm run test:geometry`).
+- Validate deterministic Forma generation and coverage constraints covered by current unit tests.
+- Detect visual regressions in the pinned environment (`npm run test:visual:docker`, CI).
+- Detect accessibility regressions against the reviewed axe baseline and keyboard/focus checks (`npm run test:a11y:docker`, CI).
 
-Storybook or an equivalent component catalog should document the actual implementation.
+Still pending or partial: full geometry bounds/unintended-change coverage beyond canonical asset/registry tests, broad deterministic/diversity constraint coverage, Storybook or equivalent component catalog, complete migration of hardcoded component literals to semantic tokens, and full WCAG manual verification.
 
 A component catalog is not a substitute for reviewing real application pages.
 

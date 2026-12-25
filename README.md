@@ -168,10 +168,10 @@ git clone https://github.com/delriodevelops/enne.git
 cd enne
 ```
 
-Instala las dependencias:
+Instala las dependencias con el lockfile:
 
 ```bash
-npm install
+npm ci
 ```
 
 Inicia el entorno de desarrollo:
@@ -192,11 +192,15 @@ http://localhost:3000
 npm run build
 ```
 
+La compilación descarga las fuentes de Google Fonts (`next/font/google`), por lo que requiere conexión de red.
+
 ### Producción
 
 ```bash
 npm run start
 ```
+
+Nota: existe un problema conocido con `next start` y la salida `standalone` (`output: 'standalone'`); consulta `docs/architecture/overview.md`. Para las pruebas visuales se sirve el bundle standalone mediante `node tests/visual/start-standalone.mjs`.
 
 La compilación de la aplicación no garantiza que las integraciones externas, la autenticación o la persistencia estén configuradas para producción.
 
@@ -207,6 +211,31 @@ Las integraciones externas deben configurarse mediante variables de entorno.
 No incluyas credenciales, secretos, tokens de acceso ni datos personales en el repositorio.
 
 Consulta la configuración y documentación disponibles en la versión actual del código antes de habilitar servicios externos.
+
+### Calidad
+
+Los tokens canónicos se editan en `src/brand/tokens/tokens.json` y las geometrías maestras se documentan en `src/brand/geometry/registry.ts` y `docs/brand/geometry.md`.
+
+Comprobaciones principales:
+
+```bash
+npm run lint
+npm run typecheck
+npm run tokens:check
+npm run colors:check
+npm run test:geometry
+npm test
+npm run build
+```
+
+Las pruebas visuales y de accesibilidad se ejecutan en un contenedor Playwright fijado para garantizar un entorno reproducible (requiere Docker Desktop):
+
+```bash
+npm run test:visual:docker
+npm run test:a11y:docker
+```
+
+Las líneas base visuales aprobadas están versionadas en `tests/visual/snapshots/` y no se actualizan automáticamente. El flujo de aprobación, la cobertura y las limitaciones están en `docs/quality/visual-regression.md` y `docs/quality/quality-gate.md`. El flujo de integración continua (sin despliegues automáticos) está en `.github/workflows/quality-gate.yml`.
 
 ## Organización del repositorio
 
@@ -220,6 +249,10 @@ enne/
 │   │   └── compute/      # Inventario computacional
 │   └── forma/            # Motores gráficos
 ├── public/               # Recursos públicos
+├── scripts/              # Generación de tokens y auditoría de color
+├── tests/                # Pruebas unitarias, visuales y de accesibilidad
+├── docs/                 # Documentación técnica y de diseño
+├── .github/workflows/    # Integración continua (quality gate)
 ├── AGENTS.md             # Reglas de implementación
 ├── README.md             # Introducción al proyecto
 └── package.json          # Dependencias y scripts
@@ -229,20 +262,20 @@ La estructura evolucionará a medida que se consoliden los diferentes dominios d
 
 ## Documentación
 
-La documentación técnica y de diseño debe evolucionar junto al código.
-
-Las áreas documentales previstas son:
+La documentación técnica y de diseño evoluciona junto al código. El índice está en `docs/README.md`.
 
 | Área | Contenido |
 |---|---|
 | Identidad | Marca, logotipo, wordmark y dirección artística. |
 | Geometría | Primitivas, proporciones y archivo cultural. |
-| Mineral | Tokens, componentes y accesibilidad. |
+| Mineral | Tokens, componentes, inventario de color y accesibilidad. |
 | Motion | Principios de movimiento y animación. |
 | Forma | Arquitectura y restricciones de los motores gráficos. |
 | Compute | Inventario, hardware, memoria y futura telemetría. |
 | Arquitectura | Organización técnica y decisiones de implementación. |
-| Producto | Requisitos, alcance y estado del proyecto. |
+| Producto | Estado actual del producto. |
+| Calidad | Comandos, CI, entorno visual y flujo de aprobación de líneas base. |
+| Decisiones | Registros de decisiones arquitectónicas (ADR). |
 
 Las propuestas deben distinguirse de las decisiones aprobadas y de las funcionalidades verificadas.
 
@@ -283,7 +316,7 @@ Cada pull request debe tener un propósito claro y un alcance definido.
 
 Incluye una descripción de los cambios, las decisiones relevantes, las comprobaciones realizadas y las limitaciones conocidas.
 
-Los cambios visuales deben acompañarse de referencias que permitan evaluar su coherencia con la identidad de enne.
+Los cambios visuales deben acompañarse de referencias que permitan evaluar su coherencia con la identidad de enne. Si un cambio requiere actualizar snapshots visuales, sigue el flujo de aprobación documentado en `docs/quality/visual-regression.md`; no regeneres líneas base para ocultar fallos.
 
 ## Privacidad y seguridad
 

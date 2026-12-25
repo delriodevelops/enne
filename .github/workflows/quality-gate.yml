@@ -1,0 +1,69 @@
+name: Quality gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Lint, types, tokens, tests, build, visual and accessibility
+    runs-on: ubuntu-latest
+    container:
+      # Keep this digest in sync with scripts/visual-docker.mjs.
+      # The pinned Playwright image fixes the Linux, Chromium and font
+      # environment used to capture and compare visual baselines.
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+    env:
+      CI: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Generated token consistency
+        run: npm run tokens:check
+
+      - name: Hardcoded color audit
+        run: npm run colors:check
+
+      - name: Canonical geometry integrity
+        run: npm run test:geometry
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Visual regression
+        run: npm run test:visual
+
+      - name: Accessibility checks
+        run: npm run test:a11y
+
+      - name: Upload visual failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-quality-artifacts
+          path: tests/visual/artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

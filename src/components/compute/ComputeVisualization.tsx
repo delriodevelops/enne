@@ -1,9 +1,32 @@
 import React from 'react';
+import { BRAND_COLORS } from '@/src/brand/tokens/palette';
 import {
   HARDWARE_FAMILY_META,
   type HardwareFamily,
   type LiveNodeStatus,
 } from '@/src/features/compute/types';
+
+export const COMPUTE_FAMILY_GLYPHS = {
+  'dedicated-gpu': {
+    viewBox: '0 0 120 120',
+    perforatedSquare:
+      'M10 10 H110 V110 H10Z M60 28 A32 32 0 1 0 60 92 A32 32 0 1 0 60 28Z',
+  },
+  'integrated-ai-workstation': {
+    viewBox: '0 0 120 120',
+    nestedDiamond:
+      'M60 6 L114 60 L60 114 L6 60Z M60 32 L32 60 L60 88 L88 60Z',
+    innerDiamond: 'M60 44 L76 60 L60 76 L44 60Z',
+  },
+  'apple-silicon': {
+    viewBox: '0 0 120 120',
+    circle: { cx: 60, cy: 60, r: 46 },
+  },
+  'cpu-other': {
+    viewBox: '0 0 120 120',
+    arch: 'M16 106 V60 A44 44 0 0 1 104 60 V106 H80 V60 A20 20 0 0 0 40 60 V106Z',
+  },
+} as const;
 
 export interface ComputeGeometryItem {
   id: string;
@@ -24,12 +47,12 @@ export function HardwareGlyph({
   size?: number;
   darkSurface?: boolean;
 }) {
-  const baseInk = darkSurface ? '#F5F1E8' : '#181818';
+  const baseInk = darkSurface ? BRAND_COLORS.caliza : BRAND_COLORS.carbon;
   const fillColor =
     status === 'disponible'
-      ? '#D4A43A'
+      ? BRAND_COLORS.ocre
       : status === 'computando'
-        ? '#BF282D'
+        ? BRAND_COLORS.bermellon
         : baseInk;
   const isOutlineOnly = status === 'desconectado' || status === 'sin-verificar';
   const dash = status === 'sin-verificar' ? '6 4' : undefined;
@@ -50,7 +73,7 @@ export function HardwareGlyph({
       {family === 'dedicated-gpu' && (
         <path
           fillRule="evenodd"
-          d="M10 10 H110 V110 H10Z M60 28 A32 32 0 1 0 60 92 A32 32 0 1 0 60 28Z"
+          d={COMPUTE_FAMILY_GLYPHS['dedicated-gpu'].perforatedSquare}
           {...paintAttrs}
         />
       )}
@@ -58,11 +81,11 @@ export function HardwareGlyph({
         <g>
           <path
             fillRule="evenodd"
-            d="M60 6 L114 60 L60 114 L6 60Z M60 32 L32 60 L60 88 L88 60Z"
+            d={COMPUTE_FAMILY_GLYPHS['integrated-ai-workstation'].nestedDiamond}
             {...paintAttrs}
           />
           <path
-            d="M60 44 L76 60 L60 76 L44 60Z"
+            d={COMPUTE_FAMILY_GLYPHS['integrated-ai-workstation'].innerDiamond}
             fill={isOutlineOnly ? 'none' : fillColor}
             stroke={isOutlineOnly ? baseInk : 'none'}
             strokeWidth={isOutlineOnly ? 4 : 0}
@@ -70,11 +93,16 @@ export function HardwareGlyph({
         </g>
       )}
       {family === 'apple-silicon' && (
-        <circle cx="60" cy="60" r="46" {...paintAttrs} />
+        <circle
+          cx={COMPUTE_FAMILY_GLYPHS['apple-silicon'].circle.cx}
+          cy={COMPUTE_FAMILY_GLYPHS['apple-silicon'].circle.cy}
+          r={COMPUTE_FAMILY_GLYPHS['apple-silicon'].circle.r}
+          {...paintAttrs}
+        />
       )}
       {family === 'cpu-other' && (
         <path
-          d="M16 106 V60 A44 44 0 0 1 104 60 V106 H80 V60 A20 20 0 0 0 40 60 V106Z"
+          d={COMPUTE_FAMILY_GLYPHS['cpu-other'].arch}
           {...paintAttrs}
         />
       )}

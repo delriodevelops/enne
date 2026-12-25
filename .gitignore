@@ -1,7 +1,23 @@
+## Dependencies and generated build output
 node_modules/
 .next/
+out/
 coverage/
-.DS_Store
-*.log
-.env*
+*.tsbuildinfo
+
+## Local environment and runtime data
+.env
+.env.*
 !.env.example
+.data/
+
+## Logs, editor/OS files and test artifacts
+*.log
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+tests/visual/artifacts/
+
+## Local assistant/tool state
+.pi/

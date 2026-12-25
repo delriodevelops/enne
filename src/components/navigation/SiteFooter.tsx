@@ -51,16 +51,17 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Cambiar a superficie Carbón' : 'Cambiar a superficie Caliza'}
             className="inline-flex items-center gap-2 text-xs font-medium text-[#D8D4CB] hover:text-[#F5F1E8] transition-colors cursor-pointer whitespace-nowrap"
           >
             {theme === 'light' ? (
               <>
-                <Moon size={13} strokeWidth={1.5} />
+                <Moon size={13} strokeWidth={1.5} aria-hidden="true" />
                 <span>Carbón</span>
               </>
             ) : (
               <>
-                <Sun size={13} strokeWidth={1.5} />
+                <Sun size={13} strokeWidth={1.5} aria-hidden="true" />
                 <span>Caliza</span>
               </>
             )}

@@ -1,3 +1,4 @@
+import path from 'node:path';
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -20,6 +21,9 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'standalone',
+  // Keep tracing inside this repository when a parent directory contains
+  // another lockfile (for example a user-level npm workspace).
+  outputFileTracingRoot: path.resolve(__dirname),
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
