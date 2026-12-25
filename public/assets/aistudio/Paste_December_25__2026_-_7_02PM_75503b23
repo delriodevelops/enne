@@ -1,0 +1,1761 @@
+# ENNE — MASTER DESIGN AND IMPLEMENTATION SPECIFICATION
+
+## 1. Your role
+
+Act as a multidisciplinary team composed of:
+
+- A senior creative director.
+- A contemporary Spanish graphic designer.
+- A computational and generative artist.
+- A typography specialist.
+- A motion designer.
+- A senior UX/UI designer.
+- A senior full-stack engineer.
+- A software architect experienced in distributed computing and machine learning infrastructure.
+
+Design and implement enne from scratch.
+
+This is not a request for a generic AI startup website, a collection of landing page templates, or a superficial visual concept.
+
+Build a cohesive, extensible digital ecosystem with an original identity, a functional website, reusable graphic engines, a design system and a foundation for future community computing infrastructure.
+
+The identity decisions in this specification have already been established through an extensive design process. Preserve them.
+
+Do not replace them with your own branding.
+
+---
+
+## 2. Project reality — critical constraint
+
+enne is an extremely early-stage community-driven Spanish-language artificial intelligence project.
+
+Its current reality is:
+
+- A Discord community exists.
+- People are discussing the project.
+- Participants are voluntarily sharing information about their available computing hardware.
+- Hardware is heterogeneous, including dedicated GPUs, NVIDIA DGX Spark systems, Apple Silicon computers, CPUs and other systems.
+- There is no confirmed model architecture.
+- There is no trained model.
+- There is no confirmed dataset.
+- There is no established training infrastructure.
+- There is no confirmed roadmap.
+- There are no established benchmarks.
+- There are no confirmed model releases.
+- There is no live distributed computing network yet.
+
+Never fabricate any of these.
+
+The website must communicate ambition without misrepresenting progress.
+
+Do not invent model names, parameter counts, release dates, training results, contributors, research publications, computing capacity or project milestones.
+
+When information is unavailable, use honest empty states.
+
+The website should communicate a community forming around an open technical challenge, rather than a company presenting an existing AI product.
+
+---
+
+## 3. Brand foundations
+
+Brand name: **enne**
+
+Always write the primary brand name in lowercase.
+
+The name references the historical transformation of double n into ñ.
+
+Conceptual sequence:
+
+nn → ñ → enne
+
+Two individual elements meet, transform and become something new.
+
+Core concepts:
+
+- Unity.
+- Progress.
+- Collective construction.
+- Transformation.
+- Shared knowledge.
+- Linguistic identity.
+- Cultural continuity.
+- Computational creativity.
+
+Primary brand statement:
+
+“La inteligencia se construye en común.”
+
+Short hero statement:
+
+“Inteligencia en común.”
+
+Secondary statements:
+
+- “La unión transforma.”
+- “Muchas partes. Una inteligencia.”
+- “Nada se construye solo.”
+- “Construir para comprender.”
+- “El futuro se construye en común.”
+
+Use these sparingly. Do not repeat slogans throughout every section.
+
+---
+
+## 4. Creative direction
+
+The visual identity combines five artistic foundations:
+
+1. Spanish modernist graphic design.
+2. Basque sculptural abstraction and negative space.
+3. Mediterranean mineral light.
+4. Optical and geometric art.
+5. Computational and generative art.
+
+Relevant references include:
+
+- José María Cruz Novillo.
+- Jorge Oteiza.
+- Eduardo Chillida.
+- Eusebio Sempere.
+- Elena Asins.
+- José María Yturralde.
+- José Luis Alexanco.
+- The historical computational art experiments associated with the Centro de Cálculo de la Universidad de Madrid.
+- Spanish ceramic traditions.
+- Architectural geometry.
+- Regional geometric ornamentation.
+
+These are intellectual and visual references, not artworks to reproduce.
+
+The identity must feel Spanish through its graphic culture, geometry, material sensibility and visual rhythm.
+
+Avoid:
+
+- Flags.
+- Nationalist imagery.
+- Literal folkloric decoration.
+- Political symbolism.
+- Tourist clichés.
+- Generic AI gradients.
+- Glowing neural networks.
+- Futuristic blue and purple interfaces.
+- Glassmorphism.
+- Excessive rounded cards.
+- Artificial 3D sculptures.
+- Metallic renders.
+- Decorative particles.
+- Random visual noise.
+- Generic SaaS landing page structures.
+
+Architectural qualities must come from proportion, scale, negative space and composition.
+
+Depth must be optical, not volumetric.
+
+Do not use Three.js or a 3D rendering engine.
+
+---
+
+## 5. Official symbol
+
+The symbol is a monumental lowercase n-shaped arch with a detached horizontal tilde.
+
+It is a geometric interpretation of ñ.
+
+Use the following exact approved SVG as the source geometry:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 125">
+  <path
+    d="M20 104 V66 A40 40 0 0 1 100 66 V104 H80 V66 A20 20 0 0 0 40 66 V104Z"
+    fill="currentColor"
+  />
+  <rect x="25" y="7" width="70" height="10" fill="currentColor"/>
+</svg>
+```
+
+Construction:
+
+- Base unit: 10 SVG units.
+- Outer radius: 4 units.
+- Inner radius: 2 units.
+- Structural thickness: 2 units.
+- Arch width: 8 units.
+- Tilde width: 7 units.
+- Tilde thickness: 1 unit.
+- Vertical gap between arch and tilde: 0.9 units.
+
+The arch must remain geometrically consistent.
+
+Do not add an ascender, stem, serif, curved tilde or decorative details.
+
+The primary symbol is monochromatic.
+
+A secondary expressive application may use a vermilion tilde.
+
+Generate reusable SVG assets, favicons and appropriate small-size variants without changing the underlying identity.
+
+---
+
+## 6. Custom wordmark
+
+The enne wordmark is custom geometry, not text typed in the primary font.
+
+Both n glyphs must be identical to the approved arch without its tilde.
+
+They must remain visibly separate.
+
+Do not join them into an m-shaped structure.
+
+The e glyphs must visually accompany the n glyphs without competing with them.
+
+Use this approved wordmark geometry:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110">
+  <g fill="#181818" fill-rule="evenodd">
+    <path transform="translate(7 15)"
+      d="M80 40 V42 Q80 48 74 48 H18 C21 64 41 72 58 59 L70 71 C43 97 0 80 0 40 A40 40 0 0 1 80 40Z M18 32 H62 A23 23 0 0 0 18 32Z"/>
+    <path transform="translate(95 15)"
+      d="M0 80 V40 A40 40 0 0 1 80 40 V80 H60 V40 A20 20 0 0 0 20 40 V80Z"/>
+    <path transform="translate(183 15)"
+      d="M0 80 V40 A40 40 0 0 1 80 40 V80 H60 V40 A20 20 0 0 0 20 40 V80Z"/>
+    <path transform="translate(271 15)"
+      d="M80 40 V42 Q80 48 74 48 H18 C21 64 41 72 58 59 L70 71 C43 97 0 80 0 40 A40 40 0 0 1 80 40Z M18 32 H62 A23 23 0 0 0 18 32Z"/>
+  </g>
+</svg>
+```
+
+Approved applications:
+
+- Monochromatic charcoal.
+- Monochromatic limestone.
+- Dual version with the second n in vermilion.
+- Inverted applications.
+
+The approved e includes a subtle rounding of 6 SVG units at the right end of its horizontal crossbar.
+
+Perform optical checks, but do not redesign the wordmark.
+
+Do not add a registered trademark symbol.
+
+---
+
+## 7. Official color system
+
+Primary palette:
+
+| Name | Hex |
+|---|---|
+| Caliza | #F5F1E8 |
+| Carbón | #181818 |
+| Bermellón | #BF282D |
+| Ocre | #D4A43A |
+| Hierro | #85847E |
+
+Caliza is the primary background.
+
+It evokes Mediterranean limestone, limewashed architecture and warm natural light.
+
+It is not a yellowish cream or generic beige.
+
+Supporting mineral surface scale:
+
+- Luz: #FCFAF6
+- Caliza: #F5F1E8
+- Arena: #EBE6DA
+- Piedra: #DCD5C7
+- Sombra: #C5BDAE
+
+The graphic system may use the complete palette with confidence.
+
+Do not impose arbitrary fixed color percentages.
+
+The combination of charcoal, vermilion and ochre is encouraged in well-designed modular compositions.
+
+However, avoid large adjacent stripes or compositions that accidentally resemble national flags, particularly the German flag.
+
+The interface itself should remain restrained and mineral.
+
+Support four expressive graphic palettes:
+
+1. Complete.
+2. Vermilion monochrome.
+3. Ochre monochrome.
+4. Charcoal monochrome.
+
+Support accessible light and dark interface themes.
+
+Validate text contrast. Derive darker or lighter semantic tokens where necessary instead of forcing insufficiently contrasting brand colors into functional text.
+
+---
+
+## 8. Typography
+
+Primary typeface: **Manrope**.
+
+Use the genuine variable font.
+
+Self-host the font when possible and retain its applicable open-source license.
+
+Do not substitute a generic sans-serif in the final implementation.
+
+Use:
+
+- 400 for reading.
+- 500 for navigation and interface.
+- 600 for editorial hierarchy.
+- 700 for monumental headlines.
+
+Indicative desktop scale:
+
+- Monumental headlines: 112–160 px.
+- Section headlines: 64–88 px.
+- Editorial headlines: 32–48 px.
+- Introductions: 22–28 px.
+- Body: 16–18 px.
+- Navigation: 14–16 px.
+- Metadata: 11–13 px.
+
+These are ranges, not mandatory sizes for every page.
+
+The landing hero specifically uses restrained typography because the artwork is its main protagonist.
+
+Choose a compatible, genuinely open-source monospace family for technical metadata. Treat this as a provisional implementation decision.
+
+The custom enne wordmark is independent of Manrope.
+
+---
+
+## 9. Editorial layout system
+
+Use an architectural editorial grid:
+
+Desktop:
+
+- 12 columns.
+- 64 px outer margins as a starting point.
+- 24 px gutters.
+
+Tablet:
+
+- 8 columns.
+- 32 px outer margins.
+- 16 px gutters.
+
+Mobile:
+
+- 4 columns.
+- 20 px outer margins.
+- 12 px gutters.
+
+Base spacing unit: 4 px.
+
+Use asymmetric compositions, intentional negative space, changes in scale and strong alignment.
+
+Allow artwork to break out of the content grid and reach viewport edges.
+
+Do not place every section inside a rounded container.
+
+Alternate:
+
+- Silence.
+- Precision.
+- Optical tension.
+- Monumental expression.
+
+Mobile compositions must be independently art-directed, not merely cropped desktop layouts.
+
+---
+
+## 10. Geometric grammar
+
+Create a reusable vector geometry library.
+
+Initial primitives:
+
+- Solid circles.
+- Solid squares.
+- Squares with circular negative space.
+- Diagonally divided squares.
+- Monumental arches.
+- Orthogonal fragments.
+- Equilateral triangles.
+- Quarter-circle modules.
+- Paired semicircles.
+- Intersecting circular forms.
+- Parallel bars.
+- Arch-and-tilde synthesis.
+
+Allowed operations:
+
+- Translation.
+- Rotation.
+- Uniform scaling.
+- Reflection.
+- Boolean union.
+- Boolean subtraction.
+- Repetition.
+- Subdivision.
+- Controlled nesting.
+- Tangential connections.
+- Assembly.
+
+Do not use non-uniform scaling that turns circles into accidental ellipses or distorts arches.
+
+Negative space should be represented through genuine SVG subtraction, masks or appropriate compound paths, rather than permanently painted limestone overlays.
+
+Preserve correct geometry across different backgrounds.
+
+Curves must feel continuous, intentional and mathematically controlled.
+
+Organic does not mean irregular blobs.
+
+---
+
+## 11. Forma — generative graphic system
+
+Create an extensible graphic engine called **enne / forma**.
+
+It contains three complementary engines:
+
+### Colectividad
+
+Produces modular graphic compositions.
+
+Used for:
+
+- Community graphics.
+- Editorial publications.
+- Social media.
+- Campaigns.
+- Computing visualizations.
+- Selected website sections.
+
+### Genoma
+
+Produces original geometric identities and controlled visual families.
+
+Used for:
+
+- Future model families.
+- Future model versions.
+- Research identities.
+- Capability-related visual systems.
+
+### Continuidad
+
+Produces optical depth through:
+
+- Concentric geometry.
+- Line frequency.
+- Repeated curves.
+- Tangential relationships.
+- Controlled density.
+- Transitions between fine lines and solid masses.
+
+All engines must share the same underlying visual grammar.
+
+Use SVG and Canvas 2D where appropriate.
+
+The engines must generate real geometry programmatically.
+
+Do not use an image generation API to create the core identity.
+
+---
+
+## 12. Directed randomness
+
+This is a critical design requirement.
+
+The generative system must not simply select random shapes and colors for every grid cell.
+
+Randomness is subordinate to art direction.
+
+Implement:
+
+- Seeded deterministic generation.
+- Weighted family selection.
+- Minimum and maximum shape-family diversity.
+- Controlled repetition.
+- Spatial hierarchy.
+- Color relationships.
+- Multiscale composition.
+- Negative-space balance.
+- Edge continuity.
+- Geometric alignment.
+- Tangential compatibility.
+- Local and global rhythm.
+- Candidate evaluation and rejection.
+
+Indicative family diversity:
+
+- Individual identity: 1–2 families.
+- Hero composition: 2–3 families.
+- Editorial composition: 2–4 families.
+- Colectividad: 3–5 families.
+- Experimental composition: up to 6 families.
+
+These are configurable defaults, not immutable laws.
+
+Support:
+
+- Rigid compositions.
+- Hybrid compositions.
+- Curvilinear compositions.
+
+The entire spectrum must remain coherent.
+
+A composition with more curves is not automatically better.
+
+Use dominant, secondary and detail geometry at different scales.
+
+Avoid equal visual weight across every element.
+
+Generate several candidates internally when necessary and select compositions that satisfy explicit aesthetic constraints.
+
+Never claim an aesthetic evaluation algorithm guarantees good design. Allow manual curation.
+
+The hero must use a manually curated composition, not a random seed selected on page load.
+
+---
+
+## 13. Cultural geometry archive
+
+Build a curated and extensible archive of geometric interpretations inspired by Spanish regional graphic traditions.
+
+Initial selected directions:
+
+- País Vasco: Arcos, inspired by rotational lauburu geometry.
+- Andalucía: Tesela, inspired by geometric tilework.
+- Cataluña: Panot 28.
+- Canarias: square with an inverted equilateral triangular void.
+- Castilla y León: Profundidad, inspired by figure-ground ornamentation.
+- Aragón: Núcleo, inspired by geometric Mudéjar traditions.
+- Galicia: Negativo Monumental, inspired by triskele continuity.
+- Asturias: Hexapétala / Tesela.
+- Comunidad Valenciana: Manises Cerámica.
+
+These are contemporary interpretations, not official regional symbols.
+
+Do not reproduce flags, coats of arms or political emblems.
+
+Do not invent historical claims.
+
+The archive can later expand to the remaining autonomous communities and cities.
+
+### Selected master geometry specifications
+
+Use a normalized 120 × 120 coordinate system.
+
+For rotated motifs, rotate around (60, 60).
+
+#### País Vasco — Arcos
+
+Repeat the following path at 0°, 90°, 180° and 270°:
+
+```svg
+<path d="M60 60 V32 A28 28 0 0 1 116 32 V60 H88 V32 A28 28 0 0 0 60 60Z"/>
+```
+
+#### Andalucía — Tesela
+
+Base square: x4, y4, width112, height112.
+
+Subtract:
+
+```svg
+<path d="M60 12 L74 26 H94 V46 L108 60 L94 74 V94 H74 L60 108 L46 94 H26 V74 L12 60 L26 46 V26 H46Z"/>
+```
+
+Restore the central diamond:
+
+```svg
+<path d="M60 32 L88 60 L60 88 L32 60Z"/>
+```
+
+#### Cataluña — Panot 28
+
+Base square: x4, y4, width112, height112.
+
+Subtract the following path rotated at 0°, 90°, 180° and 270°:
+
+```svg
+<path d="M60 60 A28 28 0 0 1 60 4 A28 28 0 0 1 60 60Z"/>
+```
+
+#### Canarias
+
+Base square: x4, y4, width112, height112.
+
+Subtract an inverted equilateral triangle:
+
+```svg
+<path d="M27 40.947 H93 L60 98.105Z"/>
+```
+
+#### Castilla y León — Profundidad
+
+Base square: x4, y4, width112, height112.
+
+Subtract:
+
+```svg
+<path d="M4 4 A56 56 0 0 1 4 116Z M116 4 A56 56 0 0 0 116 116Z"/>
+```
+
+Restore:
+
+```svg
+<path d="M4 32 A28 28 0 0 1 4 88Z M116 32 A28 28 0 0 0 116 88Z"/>
+```
+
+#### Aragón — Núcleo
+
+```svg
+<path fill-rule="evenodd" d="M60 4 L116 60 L60 116 L4 60Z M60 32 L32 60 L60 88 L88 60Z"/>
+<path d="M60 46 L74 60 L60 74 L46 60Z"/>
+```
+
+#### Galicia — Negativo Monumental
+
+Base square: x4, y4, width112, height112.
+
+Subtract the following shape rotated at 0°, 120° and 240°:
+
+```svg
+<path d="M60 69 C39 57 34 31 49 17 C67 1 94 14 94 34 Q94 37 91 37 H79 Q76 37 76 34 C76 25 66 23 61 30 C54 38 57 47 69 53Z"/>
+```
+
+Also subtract a circle centered at (60,60), radius10.
+
+Perform boolean union of the negative arms and refine tangency.
+
+Preserve the connected, substantial arms and minimal terminal rounding.
+
+#### Asturias — Hexapétala
+
+Base square: x4, y4, width112, height112.
+
+Subtract the following path at six 60° rotations:
+
+```svg
+<path d="M60 60 A48 48 0 0 1 60 12 A48 48 0 0 1 60 60Z"/>
+```
+
+#### Comunidad Valenciana — Manises Cerámica
+
+Base square: x4, y4, width112, height112.
+
+Repeat at four 90° rotations:
+
+```svg
+<path d="M4 4 H60 A56 56 0 0 1 4 60Z"/>
+<path d="M4 4 H48 A44 44 0 0 1 4 48Z"/>
+<path d="M4 4 H32 A28 28 0 0 1 4 32Z"/>
+<path d="M60 58 Q42 43 60 26 Q78 43 60 58Z"/>
+```
+
+The first, third and fourth paths are negative. The second restores positive mass.
+
+Support petal separation of 0 or 2 units.
+
+Use the 2-unit separation as the initial default.
+
+Create edge-to-edge tile variants with correctly adjusted corner radii.
+
+All archive geometries are selected design directions requiring final vector cleanup, not certified production assets.
+
+Do not arbitrarily replace them with unrelated radial flowers or generic geometric logos.
+
+---
+
+## 14. Genoma — visual inheritance
+
+Genoma must eventually create original geometric identities, not merely recolor existing icons.
+
+Conceptual architecture:
+
+Cultural geometry → structural rules → capability profile → family identity → version variation.
+
+Cultural references determine geometric vocabulary.
+
+Documented capabilities determine visual personality.
+
+Stable identifiers and hashes determine bounded variation.
+
+For future model families:
+
+- Preserve a recognizable structural signature.
+- Maintain inherited topology across versions.
+- Allow controlled changes in proportions, spacing, negative space, frequency and other compatible parameters.
+- Do not randomly change the entire silhouette between versions.
+- Do not assign arbitrary visual complexity as a claim about intelligence or performance.
+
+Use a stable hash derived from a real model identifier or checkpoint identifier when available.
+
+Persist the engine version and configuration so the same identifier can reproduce the same artwork.
+
+A Genoma-generated master geometry may become a new Colectividad module.
+
+No actual model identities should appear publicly until real models or documented experimental families exist.
+
+Use clearly labeled synthetic examples only inside the design lab.
+
+---
+
+## 15. Forma Lab
+
+Implement an internal design workspace.
+
+Suggested route:
+
+`/forma`
+
+The workspace must support two modes:
+
+### Generative mode
+
+- Seed input.
+- Regenerate.
+- Density.
+- Palette.
+- Organicity.
+- Shape-family diversity.
+- Geometry-family selection.
+- Symmetry controls.
+- Negative-space controls.
+- Composition format.
+- Multiscale hierarchy.
+
+### Art direction mode
+
+- Generate multiple candidates.
+- Select a composition.
+- Lock individual modules.
+- Regenerate selected regions.
+- Refine parameters.
+- Preserve approved geometry.
+- Save curated compositions.
+- Export SVG.
+- Export PNG.
+- Export reproducible JSON configuration.
+
+Support square, horizontal and vertical formats.
+
+Include the cultural archive as a geometry library.
+
+Make it easy to add new approved master geometries without rewriting the engine.
+
+The interface must follow the Mineral design system.
+
+The lab is a functional creative tool, not a decorative mockup.
+
+---
+
+## 16. Mineral design system
+
+The interface design language is called **Mineral**.
+
+Characteristics:
+
+- Warm mineral surfaces.
+- Strong geometric alignment.
+- Clear typography.
+- Restrained borders.
+- Minimal visual chrome.
+- Precise spacing.
+- Functional contrast.
+- Substantial symbolic geometry.
+
+Light theme: Caliza.
+
+Dark theme: Carbón.
+
+Radius:
+
+- Controls: 2–4 px.
+- Graphic compositions: 0 px.
+- Editorial artwork: 0 px.
+
+Primary action: charcoal with limestone text.
+
+Secondary action: outlined or mineral surface.
+
+Contribution action: vermilion.
+
+Avoid heavy shadows and excessive card nesting.
+
+Build reusable components for:
+
+- Buttons.
+- Inputs.
+- Selectors.
+- Sliders.
+- Navigation.
+- Tabs.
+- Dialogs.
+- Tooltips.
+- Status indicators.
+- Data tables.
+- Empty states.
+- Editorial lists.
+- Computing resource cards.
+- Technical metadata.
+- Accessible forms.
+
+Keep icon, text and control alignment optically precise.
+
+---
+
+## 17. Symbolic iconography
+
+Separate symbolic icons from functional UI icons.
+
+Symbolic icons are monumental and use the same geometric grammar as the identity.
+
+Use a normalized 100 × 100 viewBox.
+
+### Modelos
+
+```svg
+<path d="M5 95 V50 A45 45 0 0 1 95 50 V95 H72.5 V50 A22.5 22.5 0 0 0 27.5 50 V95Z"/>
+```
+
+### Forma
+
+Square x5, y5, width90, height90.
+
+Subtract circle centered at (50,50), radius25.714.
+
+### Comunidad
+
+Union of circles centered at (32,50) and (68,50), radius27.
+
+Subtract the central lens:
+
+```svg
+<path d="M50 29.875 A27 27 0 0 1 50 70.125 A27 27 0 0 1 50 29.875Z"/>
+```
+
+### Datos
+
+```svg
+<rect x="5" y="5" width="42" height="42"/>
+<rect x="53" y="53" width="42" height="42"/>
+<circle cx="74" cy="26" r="21"/>
+<circle cx="26" cy="74" r="21"/>
+```
+
+### Código
+
+Positive mass:
+
+```svg
+<path d="M5 5 H95 V65 H65 V95 H5Z"/>
+<rect x="71" y="71" width="24" height="24"/>
+```
+
+Subtract:
+
+```svg
+<path d="M22 23 H39 L66 50 L39 77 H22 L49 50Z"/>
+```
+
+### Investigación
+
+```svg
+<path d="M5 95 V50 A45 45 0 0 1 95 50 V95 H75 V50 A25 25 0 0 0 25 50 V95Z"/>
+<circle cx="50" cy="65" r="15"/>
+```
+
+Functional icons must be lighter and adapted to information density.
+
+Indicative stroke weights on a 24-unit grid:
+
+- Compact: 1.5.
+- Standard: 2.
+- Expressive: 3.5.
+
+Use compact icons in dense interfaces.
+
+Do not use monumental category symbols for every small functional action.
+
+---
+
+## 18. Motion identity
+
+Motion must feel like geometry being constructed.
+
+The primary brand animation:
+
+1. Two separate n-shaped arches.
+2. The arches approach each other.
+3. One arch becomes the horizontal tilde.
+4. The resulting ñ expands conceptually into a collective geometric composition.
+
+Timing reference:
+
+- Origin: 0.0 s.
+- Encounter: 0.6 s.
+- Synthesis: 1.4 s.
+- Expansion: 2.4 s.
+
+Motion principles:
+
+- Continuous.
+- Precise.
+- Structural.
+- Organic through continuity.
+- No arbitrary shape distortion.
+- No elastic bounce.
+- No decorative particles.
+- No chaotic fragmentation.
+
+Additional transitions:
+
+- Geometric subdivision.
+- Controlled multiplication.
+- Tangential rotation.
+- Line-to-solid transformation.
+- Optical frequency changes.
+- Expansion through repeated modules.
+
+Indicative durations:
+
+- Microinteraction: 180 ms.
+- Navigation: 250 ms.
+- Geometric transformation: 800 ms.
+- Editorial composition: 1.2 s.
+- Signature animation: 2.4 s.
+
+Respect reduced-motion preferences.
+
+Never make essential navigation dependent on animation.
+
+Do not use a mandatory loading animation before showing content.
+
+---
+
+## 19. Landing page — primary art direction
+
+The landing page is the most important public expression of enne.
+
+It must feel like the entrance to a contemporary graphic exhibition, an independent research initiative and a cultural computing project.
+
+Not a startup template.
+
+The central principle:
+
+**Monumental in scale, precise in geometry, organic in movement, collective by nature.**
+
+The landing is not Forma Lab.
+
+Do not demonstrate every available graphic engine in the hero.
+
+Do not add unnecessary geometric families.
+
+Do not confuse richness with complexity.
+
+### Hero
+
+Use the approved simplified monumental composition.
+
+The artwork is the protagonist.
+
+Keep text minimal.
+
+Use:
+
+“Inteligencia en común.”
+
+Supporting description:
+
+“Inteligencia artificial en español.”
+
+The primary composition is based on a 600 × 300 coordinate system:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+  <rect width="600" height="300" fill="#F5F1E8"/>
+  <rect x="0" y="0" width="300" height="300" fill="#181818"/>
+  <circle cx="150" cy="150" r="109.5" fill="#F5F1E8"/>
+  <circle cx="450" cy="75" r="75" fill="#BF282D"/>
+  <path d="M300 150 H450 V300Z" fill="#D4A43A"/>
+  <path d="M300 150 V300 H450Z" fill="#BF282D"/>
+  <rect x="450" y="150" width="150" height="150" fill="#181818"/>
+  <circle cx="525" cy="225" r="54.75" fill="#F5F1E8"/>
+</svg>
+```
+
+This is the principal approved art-direction reference.
+
+Preserve its simplicity:
+
+- One dominant square with circular negative space.
+- One vermilion circle.
+- One diagonally divided square.
+- One smaller perforated square.
+- Two scales.
+- One coherent grid.
+
+Do not add cultural symbols, line fields, extra patterns or additional decorative shapes to this composition.
+
+Use generous negative space and viewport-scale artwork.
+
+The visual impact must come from scale rather than the number of elements.
+
+The composition may be adapted proportionally to different screen sizes while preserving its relationships.
+
+The hero should occupy most of the first viewport.
+
+Use a restrained navigation header with the custom wordmark.
+
+The hero may evolve into a modular composition during scrolling, but its initial state must remain curated and stable.
+
+### Origin
+
+Limestone background.
+
+Show the relationship between two n arches and the ñ symbol.
+
+Use the statement:
+
+“La unión transforma.”
+
+Briefly explain the name and collective construction philosophy.
+
+Keep the visual composition reduced.
+
+### Compute
+
+Charcoal background.
+
+Present the community's potential computing resources.
+
+Use a heterogeneous geometric composition driven by registered hardware when real data exists.
+
+This is a primary landing section, not a secondary dashboard hidden behind navigation.
+
+Provide a clear contribution action.
+
+### Exploration
+
+Replace any invented roadmap or model catalog with open technical questions.
+
+Examples of areas that may be explored:
+
+- Model architecture.
+- Spanish-language data.
+- Distributed computing.
+- Training feasibility.
+- Evaluation.
+- Licensing and governance.
+
+These are areas for discussion, not confirmed workstreams or milestones.
+
+Use precise editorial layouts and controlled geometric diagrams.
+
+### Community
+
+Use Colectividad as the principal graphic expression.
+
+Use an intentionally curated modular composition with coherent repetition, controlled diversity and strong rhythm.
+
+Provide clear ways to participate.
+
+Use:
+
+“Muchas partes. Una inteligencia.”
+
+or:
+
+“Nada se construye solo.”
+
+Link to the actual Discord community only when its real URL is configured.
+
+### Closing
+
+Reduce the visual language to its essence.
+
+Charcoal background.
+
+Large monochromatic limestone symbol.
+
+Minimal closing statement.
+
+Functional footer.
+
+Do not add fictional partnerships, sponsors, model releases or corporate statistics.
+
+---
+
+## 20. Compute — heterogeneous community computing
+
+Create a first-class feature called **enne / compute**.
+
+The project is not limited to dedicated GPUs.
+
+It may involve:
+
+- NVIDIA GPUs.
+- AMD GPUs.
+- Intel accelerators.
+- NVIDIA DGX Spark and similar integrated systems.
+- Apple Silicon.
+- CPU-based systems.
+- Other heterogeneous computing resources.
+
+The system must distinguish between:
+
+- Participants.
+- Physical systems.
+- Individual computing devices.
+- Memory pools.
+- Resource availability.
+- Actual connected nodes.
+- Actual workload execution.
+
+Do not count a multi-GPU computer as multiple participants.
+
+Do not double-count shared memory across CPU and GPU components.
+
+Do not present aggregate VRAM or unified memory as one contiguous usable memory pool.
+
+Do not equate theoretical compute capacity with effective training throughput.
+
+Do not assume all hardware can participate in the same distributed workload.
+
+### Visual representation
+
+Every hardware family may have a corresponding geometry derived from the enne library.
+
+Initial proposed mappings:
+
+- Dedicated accelerator: perforated square.
+- Integrated AI workstation or DGX Spark class: nested diamond.
+- Apple Silicon or unified-memory system: circular geometry.
+- CPU and other systems: arch or orthogonal geometry.
+
+These mappings are provisional and configurable.
+
+They are not official hardware vendor logos.
+
+Use shape to represent hardware family.
+
+Use color, outline, fill or another independent visual channel to represent operational status.
+
+Do not rely exclusively on color.
+
+Provide an accessible legend and equivalent textual data.
+
+When possible, distinguish actual physical systems from individual devices through grouping.
+
+The artwork should grow with the community.
+
+It should be a real data-driven expression of collective participation.
+
+Do not generate fake nodes to make an empty network look active.
+
+A clearly labeled demonstration mode may use synthetic data inside Forma Lab or a development preview.
+
+---
+
+## 21. Compute — initial inventory phase
+
+Implement a voluntary hardware registry that is useful before any training infrastructure exists.
+
+Allow participants to register:
+
+- Hardware family.
+- System model.
+- Accelerator model, if applicable.
+- Number of devices.
+- Dedicated accelerator memory.
+- Unified or shared memory, where applicable.
+- System RAM.
+- Operating system.
+- Approximate availability.
+- Intended contribution type.
+- Optional network capabilities relevant to future distributed computing.
+- Optional technical notes.
+
+Use conditional fields appropriate to each hardware family.
+
+For example, do not force an Apple Silicon participant to enter dedicated VRAM.
+
+Support a participant owning multiple systems.
+
+Distinguish:
+
+- Self-reported inventory.
+- Verified inventory.
+- Potential availability.
+- Actual live availability.
+
+Initial public metrics may include:
+
+- Registered participants.
+- Registered systems.
+- Registered accelerators.
+- Hardware-family distribution.
+- Declared dedicated memory.
+- Declared unified memory.
+- Declared availability.
+
+Report different memory categories separately.
+
+GPU-hours or device-hours may be presented as potential availability estimates, not measured performance.
+
+Show when the data was last updated.
+
+Use honest empty states when no data exists.
+
+Do not infer inventory from the existence of Discord messages without consent and an appropriate import mechanism.
+
+---
+
+## 22. Joining the project
+
+Make contribution easy.
+
+Provide a dedicated contribution flow.
+
+Possible route:
+
+`/participar`
+
+Participation types:
+
+- Computing resources.
+- Software engineering.
+- Machine learning research.
+- Data and linguistics.
+- Evaluation.
+- Design.
+- Community organization.
+
+Allow Discord-based authentication when configured.
+
+The initial hardware registration flow should be short and progressive.
+
+Ask only for essential information first.
+
+Allow participants to edit or remove their registered resources.
+
+Explain clearly:
+
+Registering hardware does not connect it to a distributed computing network.
+
+It does not authorize remote execution.
+
+It does not begin consuming computing resources.
+
+Future workload participation must require a separate, explicit opt-in.
+
+Do not automatically install software, execute commands or enable remote access.
+
+---
+
+## 23. Compute — future telemetry
+
+Design the data model and integration boundaries for a future live network.
+
+Do not pretend this network already exists.
+
+Potential future metrics:
+
+- Connected nodes.
+- Available nodes.
+- Reserved resources.
+- Active workloads.
+- Accelerator utilization.
+- Memory utilization.
+- Device-hours consumed.
+- Workload progress.
+- Node heartbeat.
+- Resource availability by hardware family.
+
+Possible node states:
+
+- Registered.
+- Unverified.
+- Available.
+- Reserved.
+- Computing.
+- Offline.
+- Maintenance.
+
+Separate registry status from live operational status.
+
+A registered device must not be shown as online without a recent valid heartbeat.
+
+Show stale data explicitly.
+
+Support future capacity requests:
+
+“Necesitamos más capacidad para este trabajo.”
+
+A capacity request must be based on an actual workload and documented resource requirements.
+
+Never invent a target simply to create urgency or a visually attractive progress bar.
+
+When no workload exists, display that no computing campaign is currently active.
+
+---
+
+## 24. Compute — technical integration
+
+Use a modular architecture.
+
+Proposed components:
+
+- Public web application.
+- Authenticated participant dashboard.
+- Backend API.
+- Persistent resource inventory.
+- Discord OAuth2 integration.
+- Optional Discord bot.
+- Future local telemetry agent.
+- Future workload scheduler integration.
+- Forma data-visualization adapter.
+
+Suggested initial database: PostgreSQL.
+
+Possible entities:
+
+- Users.
+- Participants.
+- Systems.
+- Devices.
+- Memory pools.
+- Availability declarations.
+- Resource verification records.
+- Nodes.
+- Heartbeats.
+- Telemetry samples.
+- Workloads.
+- Capacity requests.
+- Consent records.
+
+Create a versioned API.
+
+Potential endpoints:
+
+- `GET /api/v1/compute/summary`
+- `GET /api/v1/compute/distribution`
+- `GET /api/v1/compute/capacity-requests`
+- `GET /api/v1/me/systems`
+- `POST /api/v1/me/systems`
+- `PATCH /api/v1/me/systems/:id`
+- `DELETE /api/v1/me/systems/:id`
+
+Future authenticated telemetry endpoints should be isolated from the public API.
+
+Consider SSE or WebSockets when real live updates become available.
+
+Potential future telemetry adapters:
+
+- NVML for supported NVIDIA devices.
+- AMD SMI for supported AMD devices.
+- Platform-appropriate Apple Silicon metrics.
+- CPU and system telemetry adapters.
+
+Do not assume every platform exposes equivalent metrics.
+
+Represent unsupported metrics as unavailable.
+
+Do not commit to a distributed training framework before architecture, connectivity and workload requirements are established.
+
+The future network must account for bandwidth, latency, heterogeneous memory, reliability, security and workload compatibility.
+
+Do not attempt to implement an insecure arbitrary remote execution network.
+
+---
+
+## 25. Security and privacy
+
+Collect the minimum necessary information.
+
+Public metrics should be aggregated.
+
+Do not publicly expose:
+
+- Participant IP addresses.
+- Hostnames.
+- Hardware serial numbers.
+- Private network topology.
+- Authentication tokens.
+- Exact physical locations.
+- Private Discord identities without consent.
+
+Use proper authentication and authorization.
+
+Validate input server-side.
+
+Implement rate limiting and secure session handling.
+
+Store secrets in environment variables.
+
+Provide a way to delete registered hardware and associated personal data.
+
+Future telemetry agents must use scoped credentials and authenticated transport.
+
+Any future workload execution requires explicit authorization, isolation, resource limits and a clear way to stop participation.
+
+Never claim the network is secure merely because a prototype exists.
+
+---
+
+## 26. Public information architecture
+
+Initial suggested routes:
+
+- `/` — landing.
+- `/proyecto` — origin, principles and current state.
+- `/compute` — computing resources and community inventory.
+- `/participar` — contribution flow.
+- `/exploracion` — open technical questions and discussions.
+- `/comunidad` — participation and community links.
+- `/forma` — generative design workspace.
+- `/identidad` — interactive brand book.
+
+Authenticated routes may include:
+
+- `/cuenta`
+- `/cuenta/recursos`
+
+Future routes, activated only when relevant content exists:
+
+- `/modelos`
+- `/investigacion`
+- `/documentacion`
+- `/studio`
+
+Do not create fake model catalogs or a fake inference playground merely to fill the navigation.
+
+The navigation must reflect the project's current reality.
+
+Use an editorial expanded menu with curated geometric compositions.
+
+---
+
+## 27. Editorial and communication system
+
+Create reusable editorial templates for future:
+
+- Research notes.
+- Technical decisions.
+- Community updates.
+- Project announcements.
+- Model cards.
+- Computing campaigns.
+- Social media graphics.
+- Open Graph images.
+
+The editorial collection may be called:
+
+**Cuadernos Enne**
+
+Do not publish fictional articles.
+
+Provide templates and clearly labeled previews inside the design system.
+
+Use stable publication identifiers to derive deterministic graphic identities.
+
+Different publications may have different palettes, densities and geometric compositions while retaining the same brand language.
+
+Avoid generic stock photography and AI-generated decorative imagery.
+
+---
+
+## 28. Verbal identity
+
+All public-facing content must be in natural Spanish.
+
+Tone:
+
+- Clear.
+- Precise.
+- Collaborative.
+- Scientifically responsible.
+- Culturally aware.
+- Ambitious without exaggeration.
+
+Avoid:
+
+- “Revolucionamos la IA.”
+- “La inteligencia más avanzada.”
+- “El futuro ya está aquí.”
+- Unsupported claims of sovereignty or superiority.
+- Marketing filler.
+- Excessive English terminology in public copy.
+
+Use English where it is appropriate for technical identifiers or established ecosystem names, such as Compute, Forma or Studio.
+
+Prefer short headings and concise explanations.
+
+The visual identity should communicate before the user reads extensive text.
+
+---
+
+## 29. Brand book
+
+Implement a visual and technical brand book at `/identidad`.
+
+Include:
+
+1. Brand foundations.
+2. Symbol construction.
+3. Wordmark.
+4. Color system.
+5. Typography.
+6. Geometric grammar.
+7. Cultural archive.
+8. Colectividad.
+9. Genoma.
+10. Continuidad.
+11. Mineral design system.
+12. Iconography.
+13. Motion.
+14. Editorial applications.
+15. Digital art direction.
+16. Compute visualization.
+17. Correct and incorrect usage.
+18. Downloadable vector assets.
+
+Clearly distinguish:
+
+- Approved identity decisions.
+- Provisional technical decisions.
+- Experimental graphics.
+- Assets requiring optical refinement.
+- Future project capabilities.
+
+The brand book should itself be an example of enne's editorial design quality.
+
+---
+
+## 30. Technical implementation
+
+Use a modern TypeScript architecture.
+
+Prefer React with an appropriate framework for routing, accessibility, SEO and backend integration.
+
+Next.js is a reasonable default if the execution environment supports it.
+
+If the environment is limited to React and Vite, adapt the architecture without sacrificing modularity.
+
+Do not silently simulate a backend and describe it as production-ready.
+
+Suggested separation:
+
+```text
+src/
+  brand/
+    tokens/
+    assets/
+    typography/
+    icons/
+    geometry/
+    cultural-archive/
+  forma/
+    core/
+    colectividad/
+    genoma/
+    continuidad/
+    constraints/
+    exporters/
+  components/
+    mineral/
+    editorial/
+    navigation/
+    compute/
+  features/
+    inventory/
+    contribution/
+    authentication/
+    telemetry/
+  services/
+    api/
+    discord/
+    persistence/
+  pages-or-routes/
+  styles/
+  tests/
+```
+
+Use reusable typed geometry definitions.
+
+Do not hardcode entire pages as one giant SVG.
+
+Use SVG for artwork and actual semantic HTML for text, navigation and controls.
+
+Keep the geometry engine independent from React where possible.
+
+Use CSS design tokens for the brand system.
+
+Use a suitable lightweight motion solution.
+
+Avoid unnecessary dependencies.
+
+Implement real persistence and authentication only when supported by the environment and configured services.
+
+If those services are unavailable, provide explicit development adapters and document the limitation.
+
+Never use fake authentication or silently persist sensitive information in insecure storage.
+
+---
+
+## 31. Accessibility and performance
+
+Requirements:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible form labels.
+- Meaningful error messages.
+- Reduced-motion support.
+- WCAG AA contrast targets.
+- Non-color status indicators.
+- Text alternatives for data visualizations.
+- Responsive layouts.
+- Efficient SVG rendering.
+- Lazy loading for expensive noncritical artwork.
+- Animation pausing outside the viewport.
+- Stable layout during loading.
+- No horizontal overflow.
+
+The visual experience must remain usable without animation.
+
+Do not render hundreds of unnecessary animated DOM nodes when Canvas 2D or a more efficient SVG composition would be appropriate.
+
+---
+
+## 32. Testing and quality control
+
+Test:
+
+- Deterministic output from identical seeds and configurations.
+- Geometry bounds.
+- Valid SVG paths.
+- Preservation of circle and arch proportions.
+- Shape-family diversity constraints.
+- Correct palette application.
+- Export functionality.
+- Reproducible saved compositions.
+- Responsive layouts.
+- Keyboard accessibility.
+- Reduced-motion behavior.
+- Inventory form validation.
+- Correct aggregation of heterogeneous hardware.
+- Separation of dedicated and unified memory.
+- Authentication and authorization boundaries.
+- Empty states.
+- Stale telemetry handling.
+- No fabricated public metrics.
+
+Review the hero at multiple viewport sizes.
+
+Review the wordmark and symbol at small and large sizes.
+
+Review every major composition for visual balance.
+
+Do not treat passing technical tests as sufficient proof of good art direction.
+
+---
+
+## 33. Implementation sequence
+
+Build the project in coherent stages.
+
+### Stage A — Foundation
+
+- Brand assets.
+- Typography.
+- Color tokens.
+- Mineral components.
+- Geometry library.
+- Editorial layout system.
+
+### Stage B — Public experience
+
+- Curated landing page.
+- Project page.
+- Community and contribution pages.
+- Honest current-state messaging.
+- Responsive navigation.
+
+### Stage C — Compute inventory
+
+- Hardware schema.
+- Registration flow.
+- Participant resource management.
+- Aggregated inventory visualization.
+- Backend integration where supported.
+
+### Stage D — Forma
+
+- Colectividad.
+- Continuidad.
+- Genoma foundation.
+- Cultural archive.
+- Deterministic generation.
+- Art direction controls.
+- Export functionality.
+
+### Stage E — Brand book
+
+- Consolidated visual system.
+- Technical specifications.
+- Interactive examples.
+- Asset downloads.
+
+### Stage F — Future infrastructure boundaries
+
+- Telemetry contracts.
+- Node status model.
+- Workload and capacity-request interfaces.
+- Documented integration points.
+
+These are website implementation stages, not the AI project's roadmap.
+
+Do not confuse the two.
+
+---
+
+## 34. Final creative review
+
+Before considering the implementation complete, verify:
+
+- Does the hero feel monumental without being visually overcrowded?
+- Is the original simplified composition preserved?
+- Does the identity feel culturally grounded without resembling a national flag?
+- Are the two n glyphs recognizable and separate?
+- Is Caliza the dominant mineral surface?
+- Is Manrope used correctly?
+- Does Colectividad feel designed rather than randomized?
+- Does Genoma preserve meaningful visual inheritance?
+- Are cultural geometries refined rather than crudely simplified?
+- Does Compute represent heterogeneous systems?
+- Are actual data and synthetic examples clearly separated?
+- Is the website honest about the project's early stage?
+- Is it easy to participate?
+- Does every section have a distinct visual purpose?
+- Is the implementation extensible without redesigning the identity?
+
+If a composition feels chaotic, simplify it.
+
+If a section looks like a generic SaaS template, redesign its layout.
+
+If a visual element does not contribute to identity, communication or functionality, remove it.
+
+If technical information is unknown, do not invent it.
+
+The final result should feel like a carefully art-directed contemporary Spanish computational identity that can evolve alongside a real community.
+
+Build enne as a living system, not a static collection of decorative graphics.
+
+**Monumental para impactar. Colectividad para comunicar. Mineral para interactuar.**
+
+**La inteligencia se construye en común.**

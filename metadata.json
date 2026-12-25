@@ -1,0 +1,6 @@
+{
+  "name": "enne",
+  "description": "Inteligencia artificial en español construida en común. Identidad, Forma, Compute e investigación abierta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-luz: #FCFAF6;
+  --color-caliza: #F5F1E8;
+  --color-arena: #EBE6DA;
+  --color-piedra: #DCD5C7;
+  --color-sombra: #C5BDAE;
+  --color-carbon: #181818;
+  --color-carbon-elev: #21211F;
+  --color-carbon-line: #33322E;
+  --color-bermellon: #BF282D;
+  --color-bermellon-text: #A52024;
+  --color-ocre: #D4A43A;
+  --color-ocre-text: #7A5A12;
+  --color-hierro: #85847E;
+  --color-hierro-text: #595852;
+
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --surface-bg: #F5F1E8;
+  --surface-elevated: #FCFAF6;
+  --surface-muted: #EBE6DA;
+  --surface-strong: #DCD5C7;
+  --surface-border: #C5BDAE;
+  --surface-border-subtle: rgba(24, 24, 24, 0.14);
+  --ink-primary: #181818;
+  --ink-secondary: #42413C;
+  --ink-muted: #595852;
+  --accent-primary: #181818;
+  --accent-primary-fg: #F5F1E8;
+  --accent-vermilion: #BF282D;
+  --accent-vermilion-text: #A52024;
+  --accent-ochre: #D4A43A;
+  --accent-ochre-text: #7A5A12;
+  --inverse-bg: #181818;
+  --inverse-elevated: #21211F;
+  --inverse-border: rgba(245, 241, 232, 0.18);
+  --inverse-ink: #F5F1E8;
+  --inverse-muted: #B8B5AC;
+}
+
+.dark {
+  --surface-bg: #181818;
+  --surface-elevated: #21211F;
+  --surface-muted: #262522;
+  --surface-strong: #32312D;
+  --surface-border: #4A4843;
+  --surface-border-subtle: rgba(245, 241, 232, 0.16);
+  --ink-primary: #F5F1E8;
+  --ink-secondary: #D8D4CB;
+  --ink-muted: #A9A69E;
+  --accent-primary: #F5F1E8;
+  --accent-primary-fg: #181818;
+  --accent-vermilion: #BF282D;
+  --accent-vermilion-text: #EC6F73;
+  --accent-ochre: #D4A43A;
+  --accent-ochre-text: #E6BE63;
+  --inverse-bg: #111110;
+  --inverse-elevated: #1A1A18;
+  --inverse-border: rgba(245, 241, 232, 0.16);
+  --inverse-ink: #F5F1E8;
+  --inverse-muted: #A9A69E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-vermilion);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Standard editorial width used across inner functional pages */
+.mineral-grid {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+}
+
+/* Expansive architectural frame for monumental landing compositions */
+.editorial-frame {
+  width: 100%;
+  max-width: 1920px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 48px);
+  padding-right: clamp(16px, 3vw, 48px);
+}
+
+.reading-measure {
+  max-width: 64ch;
+}
+
+.editorial-balance {
+  text-wrap: balance;
+}
